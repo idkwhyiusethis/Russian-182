@@ -560,10 +560,11 @@
             <label for="input-start-date" class="font-bold text-slate-700">Start Date:</label>
             <input id="input-start-date" type="date" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-800" />
           </div>
-          <div class="flex items-center gap-2">
-            <label for="input-daily-goal" class="font-bold text-slate-700">Daily Sprint Goal:</label>
-            <input id="input-daily-goal" type="range" min="0.5" max="5" step="0.5" value="1" class="w-24 accent-brand-600" />
-            <span id="label-daily-goal" class="font-extrabold text-brand-700">3.0 hrs/day</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="input-daily-goal-num" class="font-bold text-slate-700">Daily Goal:</label>
+            <input id="input-daily-goal-num" type="number" inputmode="decimal" min="0.25" max="12" step="0.25" value="1.0" aria-label="Daily study hours" class="w-20 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 font-extrabold text-brand-700 text-center text-xs sm:text-sm" />
+            <span id="label-daily-goal" class="font-bold text-slate-500 text-xs">hrs/day</span>
+            <input id="input-daily-goal" type="range" min="0.5" max="5" step="0.25" value="1" aria-label="Daily study hours slider" class="w-24 accent-brand-600" />
           </div>
         </div>
         <div id="pace-projection-note" class="text-xs text-slate-500 font-medium">
@@ -678,7 +679,7 @@
       <div class="flex items-center gap-2 font-bold text-slate-900">
             <i data-lucide="bell-ring" class="w-4 h-4 text-brand-600"></i> Daily Computer Reminder:
           </div>
-          <input id="input-reminder-time" type="time" value="16:00" class="px-2.5 py-1 rounded-lg border border-slate-200 font-semibold text-slate-800" />
+          <input id="input-reminder-time" type="text" value="4:00 PM" placeholder="e.g. 4:00 PM or 16:00" aria-label="Daily reminder and calendar time" class="w-36 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 font-semibold text-slate-800 text-xs sm:text-sm" />
           <button id="btn-reminder-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
             Enable Desktop Alerts
           </button>
@@ -792,7 +793,6 @@
           <button id="btn-test-audio" type="button" class="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold inline-flex items-center gap-1">
             <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Test Audio
           </button>
-          <audio id="ru-audio-player" preload="none" class="hidden"></audio>
         </div>
       </div>
 
@@ -1323,6 +1323,9 @@
     </div>
   </nav>
 
+  <!-- Global Built-In Russian Studio Audio Player (outside hidden containers for iOS Safari) -->
+  <audio id="ru-audio-player" preload="auto" playsinline webkit-playsinline class="sr-only"></audio>
+
   <!-- In-page Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg transition"></div>
 
@@ -1645,7 +1648,8 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
         });
         if (resp.ok) {
           lastCloudSyncText = 'Synced ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-          updateCloudStatusUI();
+          primeHtmlAudioElement();
+      updateCloudStatusUI();
           return true;
         }
       } catch (e) {}
@@ -2279,29 +2283,77 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
       } catch (e) { /* ignore */ }
     }
 
-    function playHtmlAudioFallback(clip, rate) {
+    let ruAudioBlobUrl = null;
+    function getEmbeddedAudioBlobUrl() {
+      if (ruAudioBlobUrl) return ruAudioBlobUrl;
+      if (!RU_AUDIO_B64) return null;
+      try {
+        const binStr = atob(RU_AUDIO_B64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const blob = new Blob([bytes], { type: 'audio/mpeg' });
+        ruAudioBlobUrl = URL.createObjectURL(blob);
+        return ruAudioBlobUrl;
+      } catch (e) {
+        return 'data:audio/mpeg;base64,' + RU_AUDIO_B64;
+      }
+    }
+
+    function primeHtmlAudioElement() {
       const audio = document.getElementById('ru-audio-player');
+      if (!audio || !RU_AUDIO_B64 || audio.dataset.loaded) return audio;
+      const srcUrl = getEmbeddedAudioBlobUrl();
+      if (srcUrl) {
+        audio.src = srcUrl;
+        audio.dataset.loaded = '1';
+        try { audio.load(); } catch (e) {}
+      }
+      return audio;
+    }
+
+    function playHtmlAudioFallback(clip, rate) {
+      const audio = primeHtmlAudioElement();
       if (!audio || !RU_AUDIO_B64) return false;
       try {
-        if (!audio.dataset.loaded) {
-          audio.src = 'data:audio/mpeg;base64,' + RU_AUDIO_B64;
-          audio.dataset.loaded = '1';
-        }
         const [startSec, durSec] = clip;
-        const startPlay = () => {
+        const scheduleStop = () => {
+          if (activeHtmlAudioTimer) clearTimeout(activeHtmlAudioTimer);
+          activeHtmlAudioTimer = setTimeout(() => {
+            try { audio.pause(); } catch (e) {}
+          }, Math.ceil(((durSec + 0.08) / rate) * 1000));
+        };
+        const seekAndPlay = () => {
           try {
             audio.playbackRate = rate;
             if ('preservesPitch' in audio) audio.preservesPitch = true;
             audio.currentTime = startSec;
             const p = audio.play();
-            if (p && p.catch) p.catch(() => {});
-            activeHtmlAudioTimer = setTimeout(() => {
-              try { audio.pause(); } catch (e) {}
-            }, Math.ceil(((durSec + 0.05) / rate) * 1000));
+            if (p && p.then) {
+              p.then(scheduleStop).catch(() => {});
+            } else {
+              scheduleStop();
+            }
           } catch (e) {}
         };
-        if (audio.readyState >= 1) startPlay();
-        else audio.addEventListener('loadedmetadata', startPlay, { once: true });
+        if (audio.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          // On iOS Safari, kick play() synchronously inside user gesture, then seek once metadata arrives
+          const onMeta = () => {
+            try {
+              audio.playbackRate = rate;
+              audio.currentTime = startSec;
+              const p2 = audio.play();
+              if (p2 && p2.then) p2.then(scheduleStop).catch(() => {});
+              else scheduleStop();
+            } catch (e) {}
+          };
+          audio.addEventListener('loadedmetadata', onMeta, { once: true });
+          try {
+            const p0 = audio.play();
+            if (p0 && p0.catch) p0.catch(() => {});
+          } catch (e) {}
+        }
         return true;
       } catch (e) {
         return false;
@@ -2320,17 +2372,20 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
 
       stopAllAudio();
 
-      // 1. Primary: Built-in Studio Native Russian Audio (works offline, in Canvas & Google Sites)
+      // 1. Primary: Built-in Studio Native Russian Audio (works offline, on iOS Safari even with silent switch, & on PC)
       const clip = lookupAudioClip(clean);
       if (clip && choice === 'studio-ru') {
+        const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        if (isIOS) {
+          // On iOS, HTML5 <audio> with Blob URL plays through the media channel (audible even when silent switch is on)
+          if (playHtmlAudioFallback(clip, rate)) return;
+        }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
           if (!ruAudioCtx) ruAudioCtx = new AudioCtx();
-          if (ruAudioCtx.state === 'suspended') {
-            ruAudioCtx.resume().catch(() => {});
-          }
-          decodeEmbeddedRussianAudio().then((buf) => {
-            if (buf && ruAudioCtx) {
+          const resumePromise = ruAudioCtx.state === 'suspended' ? ruAudioCtx.resume().catch(() => {}) : Promise.resolve();
+          Promise.all([resumePromise, decodeEmbeddedRussianAudio()]).then(([, buf]) => {
+            if (buf && ruAudioCtx && ruAudioCtx.state === 'running') {
               try {
                 const src = ruAudioCtx.createBufferSource();
                 src.buffer = buf;
@@ -2492,8 +2547,11 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
 
       document.getElementById('input-day-notes').value = rec.notes || '';
       document.getElementById('input-start-date').value = state.startDate;
-      document.getElementById('input-daily-goal').value = state.dailyGoalHours;
-      document.getElementById('label-daily-goal').textContent = `${Number(state.dailyGoalHours).toFixed(1)} hrs/day`;
+      const clampedSlider = Math.min(5, Math.max(0.5, Number(state.dailyGoalHours) || 1));
+      document.getElementById('input-daily-goal').value = clampedSlider;
+      const goalNumEl = document.getElementById('input-daily-goal-num');
+      if (goalNumEl && document.activeElement !== goalNumEl) goalNumEl.value = Number(state.dailyGoalHours || 1).toString();
+      document.getElementById('label-daily-goal').textContent = `hrs/day (${Math.round((Number(state.dailyGoalHours) || 1) * 60)}m)`;
       const hrs182 = Math.round(state.dailyGoalHours * 182);
       const daysTo500 = Math.ceil(500 / Math.max(0.5, state.dailyGoalHours));
       const paceEl = document.getElementById('pace-projection-note');
@@ -3177,9 +3235,22 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
       if (e.target.value) { state.startDate = e.target.value; saveState(); renderToday(); }
     });
     document.getElementById('input-daily-goal').addEventListener('input', (e) => {
-      state.dailyGoalHours = parseFloat(e.target.value) || 3.0;
+      state.dailyGoalHours = Math.max(0.25, Math.min(12, parseFloat(e.target.value) || 1.0));
+      const numEl = document.getElementById('input-daily-goal-num');
+      if (numEl) numEl.value = state.dailyGoalHours.toString();
       saveState();
       renderToday();
+    });
+    document.getElementById('input-daily-goal-num').addEventListener('change', (e) => {
+      const val = parseFloat(e.target.value);
+      if (!isNaN(val) && val >= 0.25 && val <= 12) {
+        state.dailyGoalHours = Math.round(val * 100) / 100;
+        saveState();
+        renderToday();
+      } else {
+        e.target.value = Number(state.dailyGoalHours || 1).toString();
+        showToast('Enter between 0.25 and 12 hours per day.');
+      }
     });
 
     // Timer controls
@@ -3506,11 +3577,40 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
       return false;
     }
 
+    function parseFlexibleTime(raw) {
+      const s = String(raw || '').trim().toLowerCase();
+      if (!s) return null;
+      const m = s.match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+      if (!m) return null;
+      let hh = parseInt(m[1], 10);
+      const mm = m[2] !== undefined ? parseInt(m[2], 10) : 0;
+      const mer = (m[3] || '').toLowerCase();
+      if (mm < 0 || mm > 59) return null;
+      if (mer) {
+        if (hh < 1 || hh > 12) return null;
+        if (mer === 'pm' && hh !== 12) hh += 12;
+        if (mer === 'am' && hh === 12) hh = 0;
+      } else {
+        if (hh < 0 || hh > 23) return null;
+      }
+      return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+    }
+
+    function formatTime12h(hhmm) {
+      const parts = String(hhmm || '16:00').split(':');
+      let h = parseInt(parts[0], 10);
+      const m = parts[1] || '00';
+      if (isNaN(h)) return '4:00 PM';
+      const mer = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${m} ${mer}`;
+    }
+
     function updateReminderUI() {
       const timeInput = document.getElementById('input-reminder-time');
       const toggleBtn = document.getElementById('btn-reminder-toggle');
       const statusEl = document.getElementById('reminder-status-text');
-      if (timeInput) timeInput.value = state.reminderTime || '16:00';
+      if (timeInput && document.activeElement !== timeInput) timeInput.value = formatTime12h(state.reminderTime || '16:00');
       if (toggleBtn) {
         toggleBtn.textContent = state.reminderEnabled ? 'Alerts On ✓' : 'Enable Desktop Alerts';
         toggleBtn.className = state.reminderEnabled
@@ -3545,10 +3645,16 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
     }
 
     document.getElementById('input-reminder-time').addEventListener('change', (e) => {
-      if (e.target.value) {
-        state.reminderTime = e.target.value;
+      const parsed = parseFlexibleTime(e.target.value);
+      if (parsed) {
+        state.reminderTime = parsed;
+        e.target.value = formatTime12h(parsed);
         saveState();
         updateReminderUI();
+        showToast(`Daily reminder & .ics time set to ${formatTime12h(parsed)}`);
+      } else {
+        e.target.value = formatTime12h(state.reminderTime || '16:00');
+        showToast('Type a time like 4:00 PM or 16:00');
       }
     });
 
@@ -4167,10 +4273,16 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
               `;
             }).join('')}
           </div>
-          <label class="block pt-1 space-y-1 text-xs">
-            <span class="font-bold text-slate-600">Daily Reminder Time (for Calendar export)</span>
-            <input id="rj-reminder-time" type="time" value="${russkiJourney.reminderTime}" class="w-full sm:w-52 px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-800 bg-slate-50" />
-          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="block space-y-1 text-xs">
+              <span class="font-bold text-slate-600">Or type exact hours / day</span>
+              <input id="rj-custom-hours" type="number" inputmode="decimal" min="0.25" max="12" step="0.25" value="${russkiJourney.dailyGoalHours}" placeholder="e.g. 1.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-800 bg-slate-50" />
+            </label>
+            <label class="block space-y-1 text-xs">
+              <span class="font-bold text-slate-600">Daily Reminder / .ics Time</span>
+              <input id="rj-reminder-time" type="text" value="${formatTime12h(russkiJourney.reminderTime)}" placeholder="e.g. 4:00 PM or 16:00" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-slate-800 bg-slate-50" />
+            </label>
+          </div>
         `;
         bodyEl.querySelectorAll('[data-rj-goal]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -4178,8 +4290,18 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
             renderRusskiStep();
           });
         });
+        const hInp = bodyEl.querySelector('#rj-custom-hours');
+        if (hInp) hInp.addEventListener('change', () => {
+          const v = parseFloat(hInp.value);
+          if (!isNaN(v) && v >= 0.25 && v <= 12) russkiJourney.dailyGoalHours = Math.round(v * 100) / 100;
+          else hInp.value = russkiJourney.dailyGoalHours;
+        });
         const tInp = bodyEl.querySelector('#rj-reminder-time');
-        if (tInp) tInp.addEventListener('change', () => { if (tInp.value) russkiJourney.reminderTime = tInp.value; });
+        if (tInp) tInp.addEventListener('change', () => {
+          const parsed = parseFlexibleTime(tInp.value);
+          if (parsed) { russkiJourney.reminderTime = parsed; tInp.value = formatTime12h(parsed); }
+          else tInp.value = formatTime12h(russkiJourney.reminderTime);
+        });
         primaryBtn.textContent = 'Continue';
         primaryBtn.onclick = () => setRusskiStep('levelChoice', 'forward');
       }
