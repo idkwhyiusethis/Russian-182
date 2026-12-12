@@ -101,7 +101,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">RU</div>
@@ -113,7 +113,7 @@
 
       <!-- Compact Stats Pill & Theme Toggle -->
       <div class="flex items-center gap-2 text-xs font-semibold">
-        <span id="hdr-day-pill" class="px-2.5 py-1 rounded-full bg-slate-900 text-white">Day 1 / 182</span>
+        <span id="hdr-day-pill" class="px-2.5 py-1 rounded-full bg-slate-900 text-white border border-slate-700/60">Day 1 / 182</span>
         <span id="hdr-hours-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">0.0 hrs</span>
         <span id="hdr-streak-pill" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">🔥 0d</span>
         <button id="btn-auth-open" type="button" class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold inline-flex items-center gap-1 transition" title="Account &amp; Login">
@@ -126,7 +126,7 @@
     </div>
 
     <!-- Single-line scrollable tab bar -->
-    <nav class="max-w-6xl mx-auto px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Primary">
+    <nav class="hidden md:flex max-w-6xl mx-auto px-4 pb-2.5 items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Primary">
       <button data-tab="today" class="tab-btn active shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
         <i data-lucide="sun" class="w-4 h-4"></i> Today
       </button>
@@ -1076,7 +1076,7 @@
 
   <!-- Mobile Thumb-Reach Bottom Navigation Bar (phones only) -->
   <nav class="mob-nav-bar md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));" aria-label="Mobile navigation">
-    <div class="grid grid-cols-5 gap-1 text-[10px] font-bold">
+    <div class="grid grid-cols-6 gap-0.5 text-[10px] font-bold">
       <button type="button" data-mob-tab="today" class="mob-nav-btn active flex flex-col items-center justify-center py-1 rounded-lg text-slate-500">
         <i data-lucide="sun" class="w-4 h-4 mb-0.5"></i><span>Today</span>
       </button>
@@ -1088,6 +1088,9 @@
       </button>
       <button type="button" data-mob-tab="map" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-500">
         <i data-lucide="calendar" class="w-4 h-4 mb-0.5"></i><span>Map</span>
+      </button>
+      <button type="button" data-mob-tab="xray" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-500">
+        <i data-lucide="activity" class="w-4 h-4 mb-0.5"></i><span>X-Ray</span>
       </button>
       <button type="button" data-mob-tab="method" class="mob-nav-btn flex flex-col items-center justify-center py-1 rounded-lg text-slate-500">
         <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i><span>Docs</span>
