@@ -230,7 +230,7 @@
 <body class="min-h-screen flex flex-col">
 
   <!-- Full-Screen First-Open Welcome & Account Gate -->
-  <div id="welcome-gate" class="modal-overlay fixed inset-0 z-40 flex flex-col overflow-y-auto" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
+  <div id="welcome-gate" class="modal-overlay fixed inset-0 z-[45] flex flex-col overflow-y-auto" style="padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom);">
     <div class="w-full max-w-2xl mx-auto px-5 pt-4 pb-2 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-brand-600 text-white flex items-center justify-center font-black text-xs shadow-sm">RU</div>
@@ -286,7 +286,7 @@
   </div>
 
   <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200" style="padding-top: env(safe-area-inset-top);">
+  <header id="app-header" class="app-shell-el hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">RU</div>
@@ -334,7 +334,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-6">
+  <main id="app-main" class="app-shell-el hidden flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-6">
 
     <!-- ==================== TAB 1: TODAY (DAILY HUB) ==================== -->
     <section id="view-today" class="tab-view space-y-5">
@@ -1300,7 +1300,7 @@
   </main>
 
   <!-- Mobile Thumb-Reach Bottom Navigation Bar (phones only) -->
-  <nav class="mob-nav-bar md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));" aria-label="Mobile navigation">
+  <nav id="app-mob-nav" class="app-shell-el hidden mob-nav-bar md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-2 py-1.5" style="padding-bottom: max(0.375rem, env(safe-area-inset-bottom));" aria-label="Mobile navigation">
     <div class="grid grid-cols-6 gap-0.5 text-[10px] font-bold">
       <button type="button" data-mob-tab="today" class="mob-nav-btn active flex flex-col items-center justify-center py-1 rounded-lg text-slate-500">
         <i data-lucide="sun" class="w-4 h-4 mb-0.5"></i><span>Today</span>
@@ -5153,8 +5153,10 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
 
     function updateWelcomeGate() {
       const gate = document.getElementById('welcome-gate');
-      if (!gate) return;
+      const shellEls = document.querySelectorAll('.app-shell-el');
       const signedIn = !!getActiveUsername();
+      shellEls.forEach(el => el.classList.toggle('hidden', !signedIn));
+      if (!gate) return;
       if (signedIn) {
         gate.classList.add('hidden');
         document.body.style.overflow = '';
@@ -5258,7 +5260,7 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
 
         if (authMode === 'signup') {
           if (isUsernameTaken(uRaw)) return showErr(`@${uRaw} is already taken on this device. Pick another username or Sign In.`);
-          const freshState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const freshState = getDefaultState();
           let cloudCreated = false;
 
           if (isCloudEnabled()) {
@@ -5297,7 +5299,7 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
               users[uRaw] = { hash: passHash, created: Date.now() };
               saveAuthUsers(users);
               localStorage.setItem(AUTH_ACTIVE_KEY, uRaw);
-              state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), res.state || {});
+              state = Object.assign(getDefaultState(), res.state || {});
               try { localStorage.setItem(getActiveStorageKey(), JSON.stringify(state)); } catch (err) {}
             } else if (res.badPass) {
               return showErr('Incorrect username or password.');
@@ -5329,7 +5331,7 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
         }
       } catch (err) {
         console.error('Auth error:', err);
-        showErr('Something went wrong creating your account. Please try again.');
+        showErr('Error: ' + (err && err.message ? err.message : 'Something went wrong. Please try again.'));
       } finally {
         if (subBtn) {
           subBtn.disabled = false;
@@ -5380,7 +5382,7 @@ create policy "Allow public update profiles" on public.russian_profiles for upda
       try {
         const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (!decoded || !decoded.state) throw new Error('Invalid code');
-        state = Object.assign({}, DEFAULT_STATE, decoded.state);
+        state = Object.assign(getDefaultState(), decoded.state);
         saveState();
         closeAuthModal();
         renderToday();
