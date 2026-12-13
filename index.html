@@ -59,9 +59,18 @@
     body.dark { background: #0b1120; color: #f1f5f9; }
     body.dark header { background: rgba(15, 23, 42, 0.95) !important; border-color: #1e293b !important; }
     body.dark .bg-white { background-color: #111827 !important; }
-    body.dark .bg-slate-50, body.dark .bg-slate-50\/50 { background-color: #1e293b !important; }
+    body.dark .bg-slate-50, body.dark .bg-slate-50\/50, body.dark .bg-slate-50\/60 { background-color: #1e293b !important; }
+    body.dark .bg-white\/80, body.dark .bg-white\/90, body.dark .bg-white\/95 { background-color: rgba(17, 24, 39, 0.94) !important; }
+    body.dark .bg-indigo-50\/60 { background-color: rgba(79, 70, 229, 0.20) !important; }
+    body.dark .bg-rose-100 { background-color: rgba(225, 29, 72, 0.24) !important; }
+    body.dark .bg-violet-100 { background-color: rgba(124, 58, 237, 0.24) !important; }
+    body.dark .border-slate-300 { border-color: #475569 !important; }
+    body.dark .border-amber-200, body.dark .border-amber-200\/80 { border-color: rgba(217, 119, 6, 0.45) !important; }
+    body.dark .border-brand-200, body.dark .border-rose-200 { border-color: rgba(225, 29, 72, 0.45) !important; }
+    body.dark .border-emerald-200 { border-color: rgba(16, 185, 129, 0.42) !important; }
+    body.dark .border-indigo-200 { border-color: rgba(99, 102, 241, 0.45) !important; }
     body.dark .bg-slate-100 { background-color: #1e293b !important; }
-    body.dark .border-slate-200, body.dark .border-slate-100 { border-color: #334155 !important; }
+    body.dark .border-slate-200, body.dark .border-slate-100, body.dark .border-slate-200\/70, body.dark .border-slate-200\/80, body.dark .border-slate-200\/90 { border-color: #334155 !important; }
     body.dark .text-slate-900 { color: #f8fafc !important; }
     body.dark .text-slate-800 { color: #e2e8f0 !important; }
     body.dark .text-slate-700 { color: #cbd5e1 !important; }
@@ -462,6 +471,15 @@
           </button>
           <button id="btn-welcome-login" type="button" class="duo-choice w-full py-3 px-5 rounded-2xl bg-white border-slate-200 hover:border-brand-400 text-slate-800 text-sm font-extrabold">
             I Already Have an Account · Sign In
+          </button>
+          <button id="btn-welcome-google" type="button" class="duo-choice w-full py-3 px-5 rounded-2xl bg-white border-slate-200 hover:border-brand-400 text-slate-800 text-sm font-extrabold inline-flex items-center justify-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Continue with Google</span>
           </button>
         </div>
 
@@ -1443,11 +1461,12 @@
             </div>
           </div>
 
-          <!-- Global Cloud Accounts & Sync (Free Supabase) -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <!-- Admin-Only Global Cloud Accounts & Sync (Visible only to @cokester) -->
+          <div id="admin-supabase-card" class="hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i> Global Accounts &amp; Cloud Sync (Free Supabase)
+                <i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i> Global Accounts &amp; Cloud Sync
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800">Admin · Cokester</span>
               </h3>
               <span id="sb-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Local Device Mode</span>
             </div>
@@ -1478,6 +1497,42 @@
             <div id="sb-test-msg" class="hidden text-xs font-bold rounded-xl px-3 py-2"></div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
               <div><strong>For all visitors on GitHub Pages:</strong> Paste your Project URL and Anon Key into <code>DEFAULT_SUPABASE_URL</code> and <code>DEFAULT_SUPABASE_ANON_KEY</code> near the top of the <code>&lt;script&gt;</code> in <code>index.html</code>.</div>
+            </div>
+
+            <!-- Admin-Only Email Password Reset Setup (Free EmailJS) -->
+            <div class="pt-4 mt-2 border-t border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="mail" class="w-4 h-4 text-brand-600"></i> Email Password Reset (Free EmailJS)
+                </h4>
+                <span id="ejs-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Not Configured</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Connect a free <strong>EmailJS</strong> account (200 emails/mo) so clicking <strong>Forgot password?</strong> sends a real 6-digit reset code to the user's recovery email. Use template variables <code>{{to_email}}</code>, <code>{{username}}</code>, and <code>{{reset_code}}</code>.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <label class="block space-y-1">
+                  <span class="font-bold text-slate-700">Service ID</span>
+                  <input id="ejs-service-input" type="text" placeholder="service_xxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-mono" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-bold text-slate-700">Template ID</span>
+                  <input id="ejs-template-input" type="text" placeholder="template_xxxxxxx" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-mono" />
+                </label>
+                <label class="block space-y-1">
+                  <span class="font-bold text-slate-700">Public Key</span>
+                  <input id="ejs-key-input" type="password" placeholder="Your EmailJS Public Key" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs font-mono" />
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-ejs-save" type="button" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition">
+                  Save EmailJS Keys
+                </button>
+                <button id="btn-ejs-test" type="button" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition">
+                  Send Test Email to My Recovery Email
+                </button>
+              </div>
+              <div id="ejs-test-msg" class="hidden text-xs font-bold rounded-xl px-3 py-2"></div>
             </div>
           </div>
         </div>
@@ -1554,9 +1609,30 @@
         <div id="auth-cloud-card" class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-200 flex items-center justify-between gap-2 text-xs">
           <div>
             <div id="auth-cloud-status" class="font-extrabold text-indigo-800">📱 Local Device Mode</div>
-            <div id="auth-cloud-sub" class="text-[11px] text-slate-500">Connect free Supabase in Method &amp; Backup for global usernames &amp; auto-sync.</div>
+            <div id="auth-cloud-sub" class="text-[11px] text-slate-500">Your progress syncs automatically across phone &amp; PC.</div>
           </div>
           <button id="btn-auth-cloud-sync" type="button" class="hidden shrink-0 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Sync Now</button>
+        </div>
+        <div id="auth-rename-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div class="font-bold text-slate-900 flex items-center justify-between gap-1.5">
+            <span class="flex items-center gap-1.5"><i data-lucide="at-sign" class="w-3.5 h-3.5 text-indigo-600"></i> Change Username</span>
+            <span id="auth-google-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800">Google Account</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="auth-rename-input" type="text" autocapitalize="none" spellcheck="false" placeholder="new_username" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs font-medium" />
+            <button id="btn-auth-rename" type="button" class="shrink-0 px-3 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">Update</button>
+          </div>
+          <div id="auth-rename-msg" class="text-[11px] text-slate-500">Pick a unique username (2+ letters, numbers, or _).</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+          <div class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-brand-600"></i> Recovery Email (Password Reset)
+          </div>
+          <div class="flex gap-2">
+            <input id="auth-saved-email-input" type="email" placeholder="you@example.com" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-slate-200 bg-white text-slate-900 text-xs" />
+            <button id="btn-auth-save-email" type="button" class="shrink-0 px-3 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition">Save</button>
+          </div>
+          <div id="auth-saved-email-msg" class="text-[11px] text-slate-500">Used only if you need to reset your password via email.</div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
           <div class="font-bold text-slate-900">Sync Across Phone &amp; Computer</div>
@@ -1579,6 +1655,22 @@
           <button id="tab-auth-signup" type="button" class="py-1.5 rounded-lg text-slate-500 transition">Create Account</button>
         </div>
 
+        <button id="btn-auth-google" type="button" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs sm:text-sm font-extrabold shadow-sm inline-flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span id="btn-auth-google-label">Continue with Google</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-[11px] font-bold text-slate-400">
+          <div class="flex-1 h-px bg-slate-200"></div>
+          <span>OR</span>
+          <div class="flex-1 h-px bg-slate-200"></div>
+        </div>
+
         <div id="auth-saved-users-wrap" class="hidden space-y-1.5">
           <div class="text-[11px] font-bold text-slate-500">Saved on this device:</div>
           <div id="auth-saved-users-list" class="flex flex-wrap gap-1.5"></div>
@@ -1591,8 +1683,16 @@
             <div id="auth-username-hint" class="hidden text-[11px] font-bold pt-0.5"></div>
           </label>
 
+          <div id="auth-recovery-wrap" class="hidden space-y-1 text-xs">
+            <label for="auth-recovery-email" class="font-bold text-slate-700 block">Email <span class="text-rose-500">*</span></label>
+            <input id="auth-recovery-email" type="email" autocomplete="email" placeholder="you@example.com" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+          </div>
+
           <div class="space-y-1.5 text-xs">
-            <label for="auth-password" class="font-bold text-slate-700 block">Password</label>
+            <div class="flex items-center justify-between gap-2">
+              <label for="auth-password" class="font-bold text-slate-700 block">Password</label>
+              <button id="btn-forgot-password" type="button" class="text-[11px] font-bold text-brand-600 hover:text-brand-700 hover:underline">Forgot password?</button>
+            </div>
             <div class="relative">
               <input id="auth-password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full pl-3 pr-11 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
               <button id="btn-toggle-auth-password" type="button" aria-label="Show password" aria-pressed="false" title="Show password" class="absolute inset-y-0 right-0 px-3 flex items-center justify-center text-slate-400 hover:text-slate-700 transition">
@@ -1656,6 +1756,63 @@
           </button>
         </form>
         <p id="auth-helper-note" class="text-[11px] text-slate-500 text-center">Creating an account automatically saves your current guest progress into your new profile.</p>
+      </div>
+
+      <!-- Email Password Reset View (2-Step 6-Digit Code) -->
+      <div id="auth-reset-view" class="hidden space-y-3">
+        <button id="btn-reset-back-login" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-slate-500 hover:text-slate-800 transition">
+          ← Back to Sign In
+        </button>
+
+        <!-- Step 1: Enter Username to Send Email Code -->
+        <div id="reset-step-1" class="space-y-3">
+          <p class="text-xs text-slate-600 leading-relaxed">Enter your username and we'll email a 6-digit password reset code to your saved recovery email.</p>
+          <label class="block space-y-1 text-xs">
+            <span class="font-bold text-slate-700">Username</span>
+            <input id="reset-username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. cokester" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-medium" />
+          </label>
+          <div id="reset-error-1" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+          <button id="btn-reset-send" type="button" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold shadow-sm transition">
+            Send 6-Digit Reset Code
+          </button>
+        </div>
+
+        <!-- Step 2: Enter Code + New Password -->
+        <div id="reset-step-2" class="hidden space-y-3">
+          <div id="reset-sent-banner" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+            Code sent to your email! Check your inbox (and spam folder).
+          </div>
+          <label class="block space-y-1 text-xs">
+            <span class="font-bold text-slate-700">6-Digit Reset Code</span>
+            <input id="reset-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-mono tracking-widest font-bold text-center" />
+          </label>
+          <div class="space-y-1 text-xs">
+            <label for="reset-new-password" class="font-bold text-slate-700 block">New Password</label>
+            <div class="relative">
+              <input id="reset-new-password" type="password" autocomplete="new-password" placeholder="8+ chars, 1 number & 1 symbol" class="w-full pl-3 pr-11 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-medium" />
+              <button id="btn-toggle-reset-password" type="button" aria-label="Show new password" aria-pressed="false" class="absolute inset-y-0 right-0 px-3 flex items-center justify-center text-slate-400 hover:text-slate-700 transition">
+                <svg class="eye-closed-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/>
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/>
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/>
+                  <path d="m2 2 20 20"/>
+                </svg>
+                <svg class="eye-open-icon hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <label class="block space-y-1 text-xs">
+            <span class="font-bold text-slate-700">Confirm New Password</span>
+            <input id="reset-confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter new password" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-slate-900 bg-slate-50 text-sm font-medium" />
+          </label>
+          <div id="reset-error-2" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+          <button id="btn-reset-confirm" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-sm transition">
+            Update Password
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1740,6 +1897,80 @@
     const DEFAULT_SUPABASE_URL = 'https://ceqefsfjifydwqzljega.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_iduTpo8X1hNpSgwUWxBsxw_c86NVw1z';
 
+    // Optional Free EmailJS config for real email password reset (200 emails/mo)
+    const DEFAULT_EMAILJS_SERVICE_ID = '';
+    const DEFAULT_EMAILJS_TEMPLATE_ID = '';
+    const DEFAULT_EMAILJS_PUBLIC_KEY = '';
+    const EMAILJS_CFG_KEY = 'ru182_emailjs_cfg_v1';
+
+    function getEmailJsConfig() {
+      const ds = (DEFAULT_EMAILJS_SERVICE_ID || '').trim();
+      const dt = (DEFAULT_EMAILJS_TEMPLATE_ID || '').trim();
+      const dk = (DEFAULT_EMAILJS_PUBLIC_KEY || '').trim();
+      if (ds && dt && dk) return { serviceId: ds, templateId: dt, publicKey: dk, source: 'embedded' };
+      try {
+        const raw = safeGetItem(EMAILJS_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.serviceId && parsed.templateId && parsed.publicKey) {
+            return { serviceId: parsed.serviceId.trim(), templateId: parsed.templateId.trim(), publicKey: parsed.publicKey.trim(), source: 'local' };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function maskEmailAddress(email) {
+      const parts = String(email || '').split('@');
+      if (parts.length !== 2) return '***';
+      const name = parts[0];
+      const shown = name.length <= 2 ? name[0] : name.slice(0, 2);
+      return `${shown}***@${parts[1]}`;
+    }
+
+    function generateSixDigitCode() {
+      if (window.crypto && crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        crypto.getRandomValues(arr);
+        return String(100000 + (arr[0] % 900000));
+      }
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    async function sendResetCodeEmail(toEmail, username, code) {
+      const cfg = getEmailJsConfig();
+      if (!cfg) {
+        return { ok: false, notConfigured: true, error: 'Email reset is not configured yet. Ask the admin (@cokester) to add free EmailJS keys in Docs → Global Accounts & Cloud Sync.' };
+      }
+      try {
+        const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service_id: cfg.serviceId,
+            template_id: cfg.templateId,
+            user_id: cfg.publicKey,
+            template_params: {
+              to_email: toEmail,
+              email: toEmail,
+              user_email: toEmail,
+              username: '@' + username,
+              reset_code: code,
+              code: code,
+              app_name: 'Russian 182 · Fluency'
+            }
+          })
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          return { ok: false, error: `Email service error (${res.status}): ${txt || 'Check EmailJS template & keys.'}` };
+        }
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: 'Could not reach EmailJS server. Check your internet connection.' };
+      }
+    }
+
     const SUPABASE_SETUP_SQL = `create table if not exists public.russian_profiles (
   username text primary key,
   pass_hash text not null,
@@ -1753,8 +1984,10 @@ create policy "Allow public read profiles" on public.russian_profiles for select
 create policy "Allow public insert profiles" on public.russian_profiles for insert with check (true);
 create policy "Allow public update profiles" on public.russian_profiles for update using (true);
 
+create policy "Allow public delete profiles" on public.russian_profiles for delete using (true);
+
 grant usage on schema public to anon, authenticated;
-grant select, insert, update on table public.russian_profiles to anon, authenticated;`;
+grant select, insert, update, delete on table public.russian_profiles to anon, authenticated;`;
 
     function cleanSupabaseUrl(raw) {
       return (raw || '').trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
@@ -1869,16 +2102,50 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       }
     }
 
-    async function sbSignIn(uNorm, passHash) {
+    async function sbSignIn(uNorm, passHash, rawPass = '') {
       try {
         const data = await sbRestFetch(`russian_profiles?select=username,pass_hash,state_json&username=eq.${encodeURIComponent(uNorm)}&limit=1`);
         if (!Array.isArray(data) || data.length === 0) return { ok: false, notFound: true };
         const row = data[0];
-        if (row.pass_hash !== passHash) return { ok: false, badPass: true };
+        let matched = (row.pass_hash === passHash);
+        if (!matched && rawPass && row.state_json && row.state_json.passSaltUser) {
+          const legacyHash = await hashPassword(row.state_json.passSaltUser, rawPass);
+          if (row.pass_hash === legacyHash) matched = true;
+        }
+        if (!matched) return { ok: false, badPass: true };
         return { ok: true, state: row.state_json || {} };
       } catch (err) {
         return { ok: false, error: (err && err.message) || 'Could not reach cloud server.' };
       }
+    }
+
+    async function sbFetchProfileRow(uNorm) {
+      const data = await sbRestFetch(`russian_profiles?select=username,pass_hash,state_json&username=eq.${encodeURIComponent(uNorm)}&limit=1`);
+      if (!Array.isArray(data) || data.length === 0) return null;
+      return data[0];
+    }
+
+    async function sbSaveResetToken(uNorm, stateObj) {
+      await sbRestFetch(`russian_profiles?username=eq.${encodeURIComponent(uNorm)}`, {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=minimal' },
+        body: {
+          state_json: stateObj,
+          updated_at: new Date().toISOString()
+        }
+      });
+    }
+
+    async function sbUpdatePasswordInCloud(uNorm, newPassHash, cleanedState) {
+      await sbRestFetch(`russian_profiles?username=eq.${encodeURIComponent(uNorm)}`, {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=minimal' },
+        body: {
+          pass_hash: newPassHash,
+          state_json: cleanedState,
+          updated_at: new Date().toISOString()
+        }
+      });
     }
 
     let cloudSyncTimer = null;
@@ -1908,8 +2175,12 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       cloudSyncTimer = setTimeout(() => { sbPushStateNow(); }, 1200);
     }
 
+    const ADMIN_USERNAMES = new Set(['cokester']);
     function getActiveUsername() {
       return safeGetItem(AUTH_ACTIVE_KEY) || '';
+    }
+    function isAdminUser() {
+      return ADMIN_USERNAMES.has(normalizeUsername(getActiveUsername()));
     }
     function getActiveStorageKey() {
       const u = getActiveUsername();
@@ -2509,7 +2780,9 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       return null;
     }
 
+    let _ruAudioPlaySeq = 0;
     function stopAllAudio() {
+      _ruAudioPlaySeq++;
       if (activeAudioSource) {
         try { activeAudioSource.stop(); } catch (e) { /* ignore */ }
         activeAudioSource = null;
@@ -2557,14 +2830,16 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       return audio;
     }
 
-    function playHtmlAudioFallback(clip, rate) {
+    function playHtmlAudioFallback(clip, rate, playSeq = _ruAudioPlaySeq) {
       const audio = primeHtmlAudioElement();
       if (!audio || !RU_AUDIO_B64) return false;
       try {
         const [startSec, durSec] = clip;
         const scheduleStop = () => {
+          if (playSeq !== _ruAudioPlaySeq) return;
           if (activeHtmlAudioTimer) clearTimeout(activeHtmlAudioTimer);
           activeHtmlAudioTimer = setTimeout(() => {
+            if (playSeq !== _ruAudioPlaySeq) return;
             try { audio.pause(); } catch (e) {}
           }, Math.ceil(((durSec + 0.08) / rate) * 1000));
         };
@@ -2586,6 +2861,7 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         } else {
           // On iOS Safari, kick play() synchronously inside user gesture, then seek once metadata arrives
           const onMeta = () => {
+            if (playSeq !== _ruAudioPlaySeq) return;
             try {
               audio.playbackRate = rate;
               audio.currentTime = startSec;
@@ -2617,6 +2893,7 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       const choice = voiceSel ? voiceSel.value : 'studio-ru';
 
       stopAllAudio();
+      const myAudioSeq = _ruAudioPlaySeq;
 
       // 1. Primary: Built-in Studio Native Russian Audio (works offline, on iOS Safari even with silent switch, & on PC)
       const clip = lookupAudioClip(clean);
@@ -2624,13 +2901,14 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         const isIOS = /iPad|iPhone|iPod/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         if (isIOS) {
           // On iOS, HTML5 <audio> with Blob URL plays through the media channel (audible even when silent switch is on)
-          if (playHtmlAudioFallback(clip, rate)) return;
+          if (playHtmlAudioFallback(clip, rate, myAudioSeq)) return;
         }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
           if (!ruAudioCtx) ruAudioCtx = new AudioCtx();
           const resumePromise = ruAudioCtx.state === 'suspended' ? ruAudioCtx.resume().catch(() => {}) : Promise.resolve();
           Promise.all([resumePromise, decodeEmbeddedRussianAudio()]).then(([, buf]) => {
+            if (myAudioSeq !== _ruAudioPlaySeq) return;
             if (buf && ruAudioCtx && ruAudioCtx.state === 'running') {
               try {
                 const src = ruAudioCtx.createBufferSource();
@@ -5085,7 +5363,31 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       if (inp && inp.value.trim()) showSpeakGrade(inp.value.trim());
     });
 
-    document.getElementById('btn-speak-mic').addEventListener('click', () => {
+    let micPermissionGranted = false;
+
+    async function requestWebMicPermission() {
+      if (micPermissionGranted) return { ok: true };
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+        return { ok: true }; // Fallback directly to SpeechRecognition if getUserMedia is unavailable
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach(track => track.stop());
+        micPermissionGranted = true;
+        return { ok: true };
+      } catch (err) {
+        const name = (err && err.name) || '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          return { ok: false, reason: 'Microphone access was denied. Click the lock/mic icon in your browser address bar, set Microphone to Allow, and try again.' };
+        }
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          return { ok: false, reason: 'No microphone was found on this device. Plug in or enable a mic, or type Russian below.' };
+        }
+        return { ok: false, reason: 'Could not access your microphone. Make sure you are on HTTPS (GitHub Pages) in Chrome, Edge, or Safari.' };
+      }
+    }
+
+    document.getElementById('btn-speak-mic').addEventListener('click', async () => {
       if (isListeningMic && activeRecognition) {
         try { activeRecognition.stop(); } catch (e) {}
         setMicUiState(false, 'Stopped listening.');
@@ -5098,12 +5400,23 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
 
       if (!SpeechRec) {
         if (fbBox) fbBox.classList.remove('hidden');
-        if (fbMsg) fbMsg.textContent = 'Your browser does not support Web Speech Recognition—open this .html file in Chrome, Edge, or Safari for live voice grading (or type Russian below).';
+        if (fbMsg) fbMsg.textContent = 'Your browser does not support Web Speech Recognition—open the site in Chrome, Edge, or Safari for live voice grading (or type Russian below).';
         showToast('Open in Chrome, Edge, or Safari for live Russian mic grading.');
         return;
       }
 
       stopAllAudio();
+      setMicUiState(false, 'Requesting microphone access…');
+
+      const perm = await requestWebMicPermission();
+      if (!perm.ok) {
+        setMicUiState(false, 'Microphone blocked.');
+        if (fbBox) fbBox.classList.remove('hidden');
+        if (fbMsg) fbMsg.textContent = perm.reason;
+        showToast('Allow microphone access in your browser address bar.');
+        return;
+      }
+
       try {
         const rec = new SpeechRec();
         rec.lang = 'ru-RU';
@@ -5134,8 +5447,9 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         rec.onerror = (event) => {
           setMicUiState(false, `Mic status: ${event.error}`);
           if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(event.error)) {
+            micPermissionGranted = false;
             if (fbBox) fbBox.classList.remove('hidden');
-            if (fbMsg) fbMsg.textContent = 'Microphone permission was blocked (common inside embedded previews)—download & open this .html file directly in Chrome, Edge, or Safari for live Russian voice grading, or type Russian below.';
+            if (fbMsg) fbMsg.textContent = 'Microphone permission was blocked. Click the lock/mic icon in your browser address bar to Allow Microphone (and make sure you are on your live GitHub Pages HTTPS link, not an embedded preview).';
           } else if (event.error === 'no-speech') {
             showToast('No speech detected—tap the mic and speak clearly.');
           }
@@ -5502,6 +5816,13 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       const p2 = document.getElementById('auth-password-confirm');
       if (p1) p1.value = '';
       if (p2) p2.value = '';
+      const rCode = document.getElementById('reset-code');
+      const rP1 = document.getElementById('reset-new-password');
+      const rP2 = document.getElementById('reset-confirm-password');
+      if (rCode) rCode.value = '';
+      if (rP1) rP1.value = '';
+      if (rP2) rP2.value = '';
+      setPasswordVisibility('reset-new-password', 'btn-toggle-reset-password', false);
       setPasswordVisibility('auth-password', 'btn-toggle-auth-password', false);
       setPasswordVisibility('auth-password-confirm', 'btn-toggle-auth-password-confirm', false);
       updatePasswordStrengthUI();
@@ -5546,9 +5867,27 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         if (title) title.textContent = 'Your Russian Profile';
         const curEl = document.getElementById('auth-current-user');
         if (curEl) curEl.textContent = `@${u}`;
+        const resetView = document.getElementById('auth-reset-view');
+        if (resetView) resetView.classList.add('hidden');
+        const renameInp = document.getElementById('auth-rename-input');
+        const renameMsg = document.getElementById('auth-rename-msg');
+        const gBadge = document.getElementById('auth-google-badge');
+        if (renameInp) renameInp.value = u;
+        if (renameMsg) { renameMsg.className = 'text-[11px] text-slate-500'; renameMsg.textContent = 'Pick a unique username (2+ letters, numbers, or _).'; }
+        if (gBadge) gBadge.classList.toggle('hidden', !(state && state.googleAuth));
+        const savedEmailInp = document.getElementById('auth-saved-email-input');
+        const savedEmailMsg = document.getElementById('auth-saved-email-msg');
+        if (savedEmailInp) savedEmailInp.value = (state && state.recoveryEmail) ? state.recoveryEmail : '';
+        if (savedEmailMsg) {
+          savedEmailMsg.textContent = (state && state.recoveryEmail)
+            ? `Saved: ${state.recoveryEmail}`
+            : 'Add an email so you can reset your password if you forget it.';
+        }
         updateCloudStatusUI();
       } else {
         if (signedInView) signedInView.classList.add('hidden');
+        const resetView = document.getElementById('auth-reset-view');
+        if (resetView) resetView.classList.add('hidden');
         if (formView) formView.classList.remove('hidden');
         const isSignup = authMode === 'signup';
         if (title) title.textContent = isSignup ? 'Create a New Profile' : 'Sign In to Your Profile';
@@ -5564,6 +5903,14 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         const confirmInput = document.getElementById('auth-password-confirm');
         const passInput = document.getElementById('auth-password');
         if (confirmWrap) confirmWrap.classList.toggle('hidden', !isSignup);
+        const recWrap = document.getElementById('auth-recovery-wrap');
+        if (recWrap) recWrap.classList.toggle('hidden', !isSignup);
+        const forgotBtn = document.getElementById('btn-forgot-password');
+        if (forgotBtn) forgotBtn.classList.toggle('hidden', isSignup);
+        const recInp = document.getElementById('auth-recovery-email');
+        if (recInp) recInp.required = isSignup;
+        const gBtnLbl = document.getElementById('btn-auth-google-label');
+        if (gBtnLbl) gBtnLbl.textContent = isSignup ? 'Sign up with Google' : 'Sign in with Google';
         if (confirmInput) confirmInput.required = isSignup;
         if (passInput) {
           passInput.setAttribute('autocomplete', isSignup ? 'new-password' : 'current-password');
@@ -5694,6 +6041,11 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         if (authMode === 'signup') {
           if (isUsernameTaken(uRaw)) return showErr(`@${uRaw} is already taken on this device. Pick another username or Sign In.`);
           const freshState = getDefaultState();
+          const recEmailRaw = (document.getElementById('auth-recovery-email')?.value || '').trim().toLowerCase();
+          if (!recEmailRaw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recEmailRaw)) {
+            return showErr('Please enter a valid email address to create your account.');
+          }
+          freshState.recoveryEmail = recEmailRaw;
           let cloudCreated = false;
 
           if (isCloudEnabled()) {
@@ -5730,7 +6082,7 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
         } else {
           let signedInFromCloud = false;
           if (isCloudEnabled()) {
-            const res = await sbSignIn(uRaw, passHash);
+            const res = await sbSignIn(uRaw, passHash, pass);
             if (res.ok) {
               signedInFromCloud = true;
               users[uRaw] = { hash: passHash, created: Date.now() };
@@ -5789,6 +6141,7 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       renderToday();
       renderVault();
       renderMap();
+      updateCloudStatusUI();
       updateWelcomeGate();
       showToast('Signed out. Sign in or create a new profile to continue.');
     });
@@ -5836,6 +6189,9 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
     });
 
     function updateCloudStatusUI() {
+      const adminCard = document.getElementById('admin-supabase-card');
+      if (adminCard) adminCard.classList.toggle('hidden', !isAdminUser());
+      if (typeof updateEmailJsStatusUI === 'function') updateEmailJsStatusUI();
       const cfg = getSupabaseConfig();
       const badge = document.getElementById('sb-status-badge');
       const urlInp = document.getElementById('sb-url-input');
@@ -5927,6 +6283,430 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       });
     }
 
+
+
+    // ==================== RECOVERY EMAIL & 2-STEP EMAIL PASSWORD RESET ====================
+    wirePasswordToggle('reset-new-password', 'btn-toggle-reset-password');
+
+    const btnAuthSaveEmail = document.getElementById('btn-auth-save-email');
+    if (btnAuthSaveEmail) {
+      btnAuthSaveEmail.addEventListener('click', async () => {
+        const inp = document.getElementById('auth-saved-email-input');
+        const msg = document.getElementById('auth-saved-email-msg');
+        const val = (inp ? inp.value : '').trim().toLowerCase();
+        if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          if (msg) { msg.textContent = 'Enter a valid email address.'; msg.className = 'text-[11px] font-bold text-rose-600'; }
+          return;
+        }
+        state.recoveryEmail = val;
+        saveState();
+        await sbPushStateNow();
+        if (msg) {
+          msg.className = 'text-[11px] font-bold text-emerald-600';
+          msg.textContent = val ? `✓ Saved & synced: ${val}` : 'Recovery email cleared.';
+        }
+        showToast(val ? 'Recovery email saved!' : 'Recovery email removed.');
+      });
+    }
+
+    let pendingResetUsername = '';
+    function openResetPasswordView() {
+      const formView = document.getElementById('auth-form-view');
+      const resetView = document.getElementById('auth-reset-view');
+      const step1 = document.getElementById('reset-step-1');
+      const step2 = document.getElementById('reset-step-2');
+      const title = document.getElementById('auth-modal-title');
+      const err1 = document.getElementById('reset-error-1');
+      const err2 = document.getElementById('reset-error-2');
+      if (formView) formView.classList.add('hidden');
+      if (resetView) resetView.classList.remove('hidden');
+      if (step1) step1.classList.remove('hidden');
+      if (step2) step2.classList.add('hidden');
+      if (title) title.textContent = 'Reset Your Password';
+      if (err1) { err1.textContent = ''; err1.classList.add('hidden'); }
+      if (err2) { err2.textContent = ''; err2.classList.add('hidden'); }
+      const uFromLogin = normalizeUsername(document.getElementById('auth-username')?.value || '');
+      const ruInp = document.getElementById('reset-username');
+      if (ruInp) {
+        ruInp.value = uFromLogin;
+        setTimeout(() => ruInp.focus(), 60);
+      }
+    }
+
+    const btnForgotPw = document.getElementById('btn-forgot-password');
+    if (btnForgotPw) btnForgotPw.addEventListener('click', openResetPasswordView);
+
+    const btnResetBack = document.getElementById('btn-reset-back-login');
+    if (btnResetBack) {
+      btnResetBack.addEventListener('click', () => {
+        authMode = 'login';
+        renderAuthModal();
+      });
+    }
+
+    const btnResetSend = document.getElementById('btn-reset-send');
+    if (btnResetSend) {
+      btnResetSend.addEventListener('click', async () => {
+        const err1 = document.getElementById('reset-error-1');
+        const showErr1 = (m) => { if (err1) { err1.textContent = m; err1.classList.remove('hidden'); } };
+        if (err1) { err1.textContent = ''; err1.classList.add('hidden'); }
+
+        const uNorm = normalizeUsername(document.getElementById('reset-username')?.value || '');
+        if (uNorm.length < 2) return showErr1('Enter your username first.');
+        if (!isCloudEnabled()) return showErr1('Cloud sync is not active.');
+
+        btnResetSend.disabled = true;
+        const prevTxt = btnResetSend.textContent;
+        btnResetSend.textContent = 'Sending code…';
+        try {
+          const row = await sbFetchProfileRow(uNorm);
+          if (!row) return showErr1(`No cloud account found for @${uNorm}.`);
+          const st = Object.assign({}, row.state_json || {});
+          const email = (st.recoveryEmail || '').trim();
+          if (!email) {
+            return showErr1(`No recovery email is saved on @${uNorm}. Sign in and add a Recovery Email in your Account panel first.`);
+          }
+          const code = generateSixDigitCode();
+          const codeHash = await hashPassword(uNorm, 'reset:' + code);
+          st._reset = { hash: codeHash, expiresAt: Date.now() + 15 * 60 * 1000 };
+          await sbSaveResetToken(uNorm, st);
+
+          const emailRes = await sendResetCodeEmail(email, uNorm, code);
+          if (!emailRes.ok) {
+            return showErr1(emailRes.error || 'Could not send reset email.');
+          }
+          pendingResetUsername = uNorm;
+          const banner = document.getElementById('reset-sent-banner');
+          if (banner) banner.textContent = `✓ 6-digit code sent to ${maskEmailAddress(email)} (valid for 15 minutes).`;
+          document.getElementById('reset-step-1')?.classList.add('hidden');
+          document.getElementById('reset-step-2')?.classList.remove('hidden');
+          const codeInp = document.getElementById('reset-code');
+          if (codeInp) { codeInp.value = ''; codeInp.focus(); }
+        } catch (err) {
+          showErr1((err && err.message) || 'Could not reach cloud server.');
+        } finally {
+          btnResetSend.disabled = false;
+          btnResetSend.textContent = prevTxt;
+        }
+      });
+    }
+
+    const btnResetConfirm = document.getElementById('btn-reset-confirm');
+    if (btnResetConfirm) {
+      btnResetConfirm.addEventListener('click', async () => {
+        const err2 = document.getElementById('reset-error-2');
+        const showErr2 = (m) => { if (err2) { err2.textContent = m; err2.classList.remove('hidden'); } };
+        if (err2) { err2.textContent = ''; err2.classList.add('hidden'); }
+
+        const uNorm = pendingResetUsername || normalizeUsername(document.getElementById('reset-username')?.value || '');
+        const code = (document.getElementById('reset-code')?.value || '').trim();
+        const newPass = (document.getElementById('reset-new-password')?.value || '').trim();
+        const confirmPass = (document.getElementById('reset-confirm-password')?.value || '').trim();
+
+        if (!/^\d{6}$/.test(code)) return showErr2('Enter the 6-digit code from your email.');
+        const stCheck = evaluatePasswordStrength(newPass, uNorm);
+        if (!stCheck.lenOk) return showErr2('New password must be at least 8 characters.');
+        if (!stCheck.numOk) return showErr2('New password must include at least 1 number.');
+        if (!stCheck.symOk) return showErr2('New password must include at least 1 symbol.');
+        if (stCheck.isCommon) return showErr2('Choose a stronger, less common password.');
+        if (newPass !== confirmPass) return showErr2('Passwords do not match.');
+
+        btnResetConfirm.disabled = true;
+        const prevTxt = btnResetConfirm.textContent;
+        btnResetConfirm.textContent = 'Updating password…';
+        try {
+          const row = await sbFetchProfileRow(uNorm);
+          if (!row) return showErr2('Account not found.');
+          const stObj = Object.assign({}, row.state_json || {});
+          const resetRec = stObj._reset;
+          if (!resetRec || !resetRec.hash || Date.now() > (resetRec.expiresAt || 0)) {
+            return showErr2('This reset code has expired. Go back and request a new code.');
+          }
+          const enteredHash = await hashPassword(uNorm, 'reset:' + code);
+          if (enteredHash !== resetRec.hash) {
+            return showErr2('Incorrect 6-digit code. Double-check your email and try again.');
+          }
+          const newPassHash = await hashPassword(uNorm, newPass);
+          delete stObj._reset;
+          delete stObj.passSaltUser;
+          await sbUpdatePasswordInCloud(uNorm, newPassHash, stObj);
+
+          // Update local cache if present
+          const users = loadAuthUsers();
+          if (users[uNorm]) {
+            users[uNorm].hash = newPassHash;
+            saveAuthUsers(users);
+          }
+
+          authMode = 'login';
+          renderAuthModal();
+          const uInp = document.getElementById('auth-username');
+          if (uInp) uInp.value = uNorm;
+          showToast(`Password updated for @${uNorm}! Sign in with your new password.`);
+        } catch (err) {
+          showErr2((err && err.message) || 'Could not update password.');
+        } finally {
+          btnResetConfirm.disabled = false;
+          btnResetConfirm.textContent = prevTxt;
+        }
+      });
+    }
+
+    function updateEmailJsStatusUI() {
+      const cfg = getEmailJsConfig();
+      const badge = document.getElementById('ejs-status-badge');
+      const sInp = document.getElementById('ejs-service-input');
+      const tInp = document.getElementById('ejs-template-input');
+      const kInp = document.getElementById('ejs-key-input');
+      if (cfg) {
+        if (badge) {
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+          badge.textContent = '✓ Email Reset Active';
+        }
+        if (sInp && !sInp.value) sInp.value = cfg.serviceId;
+        if (tInp && !tInp.value) tInp.value = cfg.templateId;
+        if (kInp && !kInp.value) kInp.value = cfg.publicKey;
+      } else if (badge) {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600';
+        badge.textContent = 'Not Configured';
+      }
+    }
+
+    const btnEjsSave = document.getElementById('btn-ejs-save');
+    if (btnEjsSave) {
+      btnEjsSave.addEventListener('click', () => {
+        const s = (document.getElementById('ejs-service-input')?.value || '').trim();
+        const t = (document.getElementById('ejs-template-input')?.value || '').trim();
+        const k = (document.getElementById('ejs-key-input')?.value || '').trim();
+        const msg = document.getElementById('ejs-test-msg');
+        if (!s || !t || !k) {
+          if (msg) {
+            msg.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-rose-50 border border-rose-200 text-rose-700';
+            msg.textContent = 'Fill in Service ID, Template ID, and Public Key from EmailJS.';
+          }
+          return;
+        }
+        safeSetItem(EMAILJS_CFG_KEY, JSON.stringify({ serviceId: s, templateId: t, publicKey: k }));
+        updateEmailJsStatusUI();
+        if (msg) {
+          msg.className = 'text-xs font-bold rounded-xl px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
+          msg.textContent = '✓ EmailJS keys saved! Click "Send Test Email" to verify.';
+        }
+      });
+    }
+
+    const btnEjsTest = document.getElementById('btn-ejs-test');
+    if (btnEjsTest) {
+      btnEjsTest.addEventListener('click', async () => {
+        const msg = document.getElementById('ejs-test-msg');
+        const showM = (text, ok) => {
+          if (!msg) return;
+          msg.className = ok
+            ? 'text-xs font-bold rounded-xl px-3 py-2 bg-emerald-50 border border-emerald-200 text-emerald-800'
+            : 'text-xs font-bold rounded-xl px-3 py-2 bg-rose-50 border border-rose-200 text-rose-700';
+          msg.textContent = text;
+        };
+        const to = (state && state.recoveryEmail) ? state.recoveryEmail : '';
+        if (!to) return showM('Add your Recovery Email inside your Account modal first.', false);
+        showM(`Sending test reset code to ${to}…`, true);
+        const res = await sendResetCodeEmail(to, getActiveUsername() || 'cokester', '123456');
+        if (res.ok) showM(`✓ Test email sent to ${to}! Check your inbox.`, true);
+        else showM(res.error || 'Test email failed.', false);
+      });
+    }
+
+
+    // ==================== GOOGLE OAUTH (SUPABASE) & CHANGE USERNAME ====================
+    function startGoogleOAuth() {
+      const cfg = getSupabaseConfig();
+      if (!cfg) return showToast('Cloud authentication is not configured.');
+      if (isSandboxedPreview()) {
+        showToast('Google Sign-In works on your live GitHub Pages site once Google is enabled in Supabase.');
+        return;
+      }
+      const redirectTo = window.location.origin + window.location.pathname;
+      const authUrl = `${cfg.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+      window.location.href = authUrl;
+    }
+
+    const btnWelcomeGoogle = document.getElementById('btn-welcome-google');
+    if (btnWelcomeGoogle) btnWelcomeGoogle.addEventListener('click', startGoogleOAuth);
+    const btnAuthGoogle = document.getElementById('btn-auth-google');
+    if (btnAuthGoogle) btnAuthGoogle.addEventListener('click', startGoogleOAuth);
+
+    async function sbFindProfileByGoogleOrEmail(googleUid, email) {
+      const rows = await sbRestFetch('russian_profiles?select=username,pass_hash,state_json&limit=500');
+      if (!Array.isArray(rows)) return null;
+      const eLow = (email || '').trim().toLowerCase();
+      return rows.find(r => {
+        const s = r.state_json || {};
+        if (googleUid && s.googleUid === googleUid) return true;
+        if (eLow && String(s.recoveryEmail || '').trim().toLowerCase() === eLow) return true;
+        return false;
+      }) || null;
+    }
+
+    async function handleGoogleOAuthCallback() {
+      const hash = window.location.hash || '';
+      if (!hash.includes('access_token=')) return false;
+      const params = new URLSearchParams(hash.replace(/^#/, ''));
+      const accessToken = params.get('access_token');
+      if (!accessToken) return false;
+
+      // Clean OAuth tokens out of URL bar immediately
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname + window.location.search);
+      } catch (e) {}
+
+      const cfg = getSupabaseConfig();
+      if (!cfg) return false;
+      try {
+        const res = await fetch(`${cfg.url}/auth/v1/user`, {
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${accessToken}`
+          }
+        });
+        if (!res.ok) throw new Error('Could not verify Google session.');
+        const gUser = await res.json();
+        const gUid = gUser.id || '';
+        const gEmail = (gUser.email || '').trim().toLowerCase();
+        const gName = (gUser.user_metadata && (gUser.user_metadata.full_name || gUser.user_metadata.name)) || (gEmail.split('@')[0] || 'learner');
+
+        let existing = await sbFindProfileByGoogleOrEmail(gUid, gEmail);
+        let isNewGoogleUser = false;
+        let finalUsername = '';
+
+        if (existing) {
+          finalUsername = existing.username;
+          state = Object.assign(getDefaultState(), existing.state_json || {});
+          state.googleAuth = true;
+          if (gUid) state.googleUid = gUid;
+          if (gEmail && !state.recoveryEmail) state.recoveryEmail = gEmail;
+        } else {
+          isNewGoogleUser = true;
+          let base = normalizeUsername(gName.replace(/\s+/g, '')) || 'learner';
+          if (base.length < 2) base = 'learner';
+          let candidate = base.slice(0, 18);
+          for (let tries = 0; tries < 6; tries++) {
+            const taken = await sbCheckUsernameTaken(candidate);
+            if (!taken) break;
+            candidate = `${base.slice(0, 14)}${Math.floor(100 + Math.random() * 900)}`;
+          }
+          finalUsername = candidate;
+          const freshState = getDefaultState();
+          freshState.googleAuth = true;
+          freshState.googleUid = gUid;
+          freshState.recoveryEmail = gEmail;
+          const googlePassHash = await hashPassword(finalUsername, 'google_oauth:' + gUid);
+          const created = await sbCreateAccount(finalUsername, googlePassHash, freshState);
+          if (!created.ok) {
+            showToast(created.error || 'Could not create Google profile.');
+            return false;
+          }
+          state = freshState;
+        }
+
+        safeSetItem(AUTH_ACTIVE_KEY, finalUsername);
+        try { safeSetItem(getActiveStorageKey(), JSON.stringify(state)); } catch (e) {}
+        await sbPushStateNow();
+        updateAuthHeaderUI();
+        updateCloudStatusUI();
+        updateWelcomeGate();
+        renderToday();
+        renderVault();
+        renderMap();
+
+        showRusskiLoader(isNewGoogleUser ? `Welcome @${finalUsername}!` : `Welcome back, @${finalUsername}!`, 1050, () => {
+          if (isNewGoogleUser) {
+            showToast(`Signed up with Google as @${finalUsername}! You can change your username right here.`);
+            openAuthModal();
+            const rInp = document.getElementById('auth-rename-input');
+            if (rInp) setTimeout(() => { rInp.focus(); rInp.select(); }, 100);
+          } else {
+            showToast(`Signed in with Google as @${finalUsername}!`);
+            if (!state.profile || !state.profile.completed) openRusskiJourney('full');
+          }
+        });
+        return true;
+      } catch (err) {
+        showToast((err && err.message) || 'Google sign-in failed. Please try again.');
+        return false;
+      }
+    }
+
+    const btnAuthRename = document.getElementById('btn-auth-rename');
+    if (btnAuthRename) {
+      btnAuthRename.addEventListener('click', async () => {
+        const oldU = getActiveUsername();
+        const inp = document.getElementById('auth-rename-input');
+        const msg = document.getElementById('auth-rename-msg');
+        const showM = (t, ok) => {
+          if (!msg) return;
+          msg.className = ok ? 'text-[11px] font-bold text-emerald-600' : 'text-[11px] font-bold text-rose-600';
+          msg.textContent = t;
+        };
+        const newU = normalizeUsername(inp ? inp.value : '');
+        if (!oldU) return;
+        if (newU.length < 2) return showM('Username must be at least 2 letters or numbers.', false);
+        if (newU === oldU) return showM(`You are already @${oldU}.`, true);
+
+        btnAuthRename.disabled = true;
+        const prevTxt = btnAuthRename.textContent;
+        btnAuthRename.textContent = 'Checking…';
+        try {
+          if (isCloudEnabled()) {
+            const taken = await sbCheckUsernameTaken(newU);
+            if (taken) return showM(`@${newU} is already taken globally — try another.`, false);
+
+            const oldRow = await sbFetchProfileRow(oldU);
+            if (!state.googleAuth && !state.passSaltUser) {
+              state.passSaltUser = oldU;
+            }
+            const existingHash = (oldRow && oldRow.pass_hash) ? oldRow.pass_hash : (await hashPassword(newU, 'renamed:' + Date.now()));
+            const created = await sbCreateAccount(newU, existingHash, state);
+            if (!created.ok) return showM(created.error || 'Could not claim new username.', false);
+            try {
+              await sbRestFetch(`russian_profiles?username=eq.${encodeURIComponent(oldU)}`, {
+                method: 'DELETE',
+                headers: { 'Prefer': 'return=minimal' }
+              });
+            } catch (delErr) {
+              // If DELETE policy wasn't added yet, still switch cleanly to the new username
+            }
+          }
+
+          // Migrate local cache & active session
+          const users = loadAuthUsers();
+          if (users[oldU]) {
+            users[newU] = users[oldU];
+            delete users[oldU];
+            saveAuthUsers(users);
+          }
+          const oldStorageKey = `${STORAGE_KEY}_u_${oldU}`;
+          safeSetItem(AUTH_ACTIVE_KEY, newU);
+          try {
+            safeSetItem(getActiveStorageKey(), JSON.stringify(state));
+            safeRemoveItem(oldStorageKey);
+          } catch (e) {}
+
+          updateAuthHeaderUI();
+          updateCloudStatusUI();
+          const curEl = document.getElementById('auth-current-user');
+          if (curEl) curEl.textContent = `@${newU}`;
+          showM(`✓ Username changed to @${newU}!`, true);
+          showToast(`Username updated to @${newU}!`);
+          if (!state.profile || !state.profile.completed) {
+            setTimeout(() => { closeAuthModal(); openRusskiJourney('full'); }, 750);
+          }
+        } catch (err) {
+          showM((err && err.message) || 'Could not update username.', false);
+        } finally {
+          btnAuthRename.disabled = false;
+          btnAuthRename.textContent = prevTxt;
+        }
+      });
+    }
 
     // ==================== RUSSKI SPINNING LOADER & VERIFIED RUSSIAN TIPS ====================
     const RUSSKI_LOADING_TIPS = [
@@ -6077,7 +6857,12 @@ grant select, insert, update on table public.russian_profiles to anon, authentic
       updateReminderUI();
       startReminderLoop();
       updateWelcomeGate();
-      showRusskiLoader(getActiveUsername() ? `Welcome back, @${getActiveUsername()}!` : 'Warming up your Russian...', 1150);
+      updateCloudStatusUI();
+      handleGoogleOAuthCallback().then((handledGoogle) => {
+        if (!handledGoogle) {
+          showRusskiLoader(getActiveUsername() ? `Welcome back, @${getActiveUsername()}!` : 'Warming up your Russian...', 1150);
+        }
+      });
     });
   </script>
 </body>
